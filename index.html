@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ملاذ الروح</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f3e7d7">
+<meta name="description" content="كتابات شرين شوقي عامر في مكان واحد: خواطر وحكايات، مع مساحة للقراءة واللايك والتعليق.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ملاذ الروح">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="appbar">
+    <a class="appbar-home" href="#/">
+      <span class="appbar-seal" aria-hidden="true">
+        <svg viewBox="0 0 48 48" width="34" height="34">
+          <rect width="48" height="48" rx="13" fill="#f6ebdd"/>
+          <g fill="#a4593d">
+            <path d="M24 29c-4-2.4-8.6-3-11.8-1.8v9.4c3.2-1.2 7.8-.6 11.8 1.8z"/>
+            <path d="M24 29c4-2.4 8.6-3 11.8-1.8v9.4c-3.2-1.2-7.8-.6-11.8 1.8z"/>
+          </g>
+          <path d="M24 29v10.2" stroke="#7d3f28" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M31.6 9.4c2.6 4 2.6 11 0 14.8-2.6-3.8-2.6-10.8 0-14.8z" fill="#a4593d" transform="rotate(-28 31.6 17)"/>
+          <path d="M31.6 11.6v11.4" stroke="#fdf6ec" stroke-width="1.2" stroke-linecap="round" transform="rotate(-28 31.6 17)"/>
+        </svg>
+      </span>
+      <span class="appbar-text">
+        <span class="appbar-name">ملاذ الروح</span>
+        <span class="appbar-sub">كتابات شرين شوقي عامر</span>
+      </span>
+    </a>
+  </header>
+  <main id="root" class="appbody"></main>
+  <nav class="tabbar" id="tabbar"></nav>
+</div>
+<script src="config.js"></script>
+<script src="texts.js"></script>
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
+</script>
+</body>
+</html>

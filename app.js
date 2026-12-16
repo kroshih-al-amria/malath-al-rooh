@@ -328,6 +328,7 @@
     comment: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12.4c0 3.5-3.6 6.4-8 6.4a9.6 9.6 0 0 1-2.6-.35L5 20l1.1-3.2A6 6 0 0 1 4 12.4C4 8.9 7.6 6 12 6s8 2.9 8 6.4z"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>',
     pencil: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l4.2-1 9.6-9.6a2 2 0 0 0 0-2.8l-1-1a2 2 0 0 0-2.8 0L4.9 14.7z"/><path d="M14.6 6.2 17.8 9.4"/></svg>',
+    books: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 5.2A1.7 1.7 0 0 1 6.2 3.5h3.1A1.7 1.7 0 0 1 11 5.2v14.3a1.4 1.4 0 0 0-1.4-1.4H4.5z"/><path d="M19.5 5.2a1.7 1.7 0 0 0-1.7-1.7h-3.1A1.7 1.7 0 0 0 13 5.2v14.3a1.4 1.4 0 0 1 1.4-1.4h5.1z"/><path d="M8.2 7.2h1.2M8.2 10.2h1.2M15.6 7.2h1.2"/></svg>',
     back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px;display:block"><path d="m14 6-6 6 6 6"/></svg>'
   };
 
@@ -336,6 +337,7 @@
   var TABS = [
     { key: 'home', href: '#/', label: 'الرئيسية', icon: ICON.home },
     { key: 'index', href: '#/index', label: 'الفهرس', icon: ICON.book },
+    { key: 'books', href: '#/books', label: 'كتبي', icon: ICON.books },
     { key: 'write', href: '#/write', label: 'اكتبي', icon: ICON.pencil },
     { key: 'about', href: '#/about', label: 'عن ملاذ الروح', icon: ICON.heart }
   ];
@@ -345,6 +347,32 @@
       return '<a class="tab' + (t.key === active ? ' is-on' : '') + '" href="' + t.href + '">' + t.icon +
         '<span class="tab-label">' + t.label + '</span></a>';
     }).join('');
+  }
+
+  /* ---------------- كتبي ---------------- */
+
+  function bookCard(b) {
+    var paras = (b.blurb || []).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('');
+    return '<article class="book">' +
+      '<div class="book-cover"><img src="' + esc(b.cover) + '" alt="' + esc(b.alt || b.title) + '" loading="lazy"></div>' +
+      '<div class="book-body">' +
+        '<span class="book-badge ' + (b.state === 'now' ? 'is-now' : 'is-soon') + '">' + esc(b.stateLabel) + '</span>' +
+        '<h2 class="book-title">' + esc(b.title) + '</h2>' +
+        '<p class="book-kind">' + esc(b.kind) + '</p>' +
+        '<p class="book-pub">' + esc(b.publisher) + '</p>' +
+        '<p class="book-when">' + esc(b.when) + '</p>' +
+        (b.credit ? '<p class="book-credit">' + esc(b.credit) + '</p>' : '') +
+        '<div class="book-blurb">' + paras + '</div>' +
+      '</div></article>';
+  }
+
+  function viewBooks() {
+    var books = window.BOOKS || [];
+    return '<div class="screen">' +
+      '<div class="hero"><p class="hero-kicker">كتبي</p><h1 class="hero-title">كتب شرين شوقي عامر</h1>' +
+      '<p class="hero-desc">كتاب صدر، وكتابان في الطريق إلى معرض القاهرة الدولي للكتاب.</p></div>' +
+      (books.length ? books.map(bookCard).join('') : '<div class="empty">مفيش كتب لسه.</div>') +
+      '</div>';
   }
 
   function cardMeta(t) {
@@ -556,6 +584,7 @@
       return;
     }
     if (hash.indexOf('/index') === 0) { root.innerHTML = viewIndex(); renderTabs('index'); return; }
+    if (hash.indexOf('/books') === 0) { root.innerHTML = viewBooks(); renderTabs('books'); return; }
     if (hash.indexOf('/write') === 0) { root.innerHTML = viewWrite(); renderTabs('write'); return; }
     if (hash.indexOf('/about') === 0) { root.innerHTML = viewAbout(); renderTabs('about'); return; }
     root.innerHTML = viewHome();

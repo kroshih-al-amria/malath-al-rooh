@@ -370,3 +370,31 @@ button { font: inherit; color: inherit; }
 .read-cover img { height: auto; width: 100%; object-fit: contain; }
 .featured-cover.is-tall { aspect-ratio: auto; background: #f6ece0; }
 .featured-cover.is-tall img { height: auto; max-height: 440px; object-fit: contain; }
+
+/* ---------- كتبي ---------- */
+.book {
+  margin: 0 0 18px; border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+  background: var(--card); box-shadow: 0 8px 20px -18px #4d3533aa;
+}
+.book-cover {
+  display: flex; justify-content: center; align-items: center; padding: 20px 18px;
+  background: linear-gradient(180deg, #fbf3ea, #f2e5d5);
+}
+.book-cover img {
+  display: block; width: auto; max-width: 66%; max-height: 330px; height: auto;
+  border-radius: 6px; box-shadow: 0 14px 26px -16px #4d3533cc;
+}
+.book-body { padding: 16px 16px 18px; }
+.book-badge {
+  display: inline-block; font-size: 11px; line-height: 1; padding: 5px 10px; border-radius: 999px;
+  letter-spacing: .2px;
+}
+.book-badge.is-now { background: #eadfcd; color: #7d4a2c; }
+.book-badge.is-soon { background: #f1ece3; color: #8a7a66; }
+.book-title { margin: 10px 0 3px; font-family: var(--display); font-size: 21px; font-weight: 400; line-height: 1.45; }
+.book-kind { margin: 0 0 9px; font-size: 12.5px; color: var(--gold); }
+.book-pub { margin: 0 0 3px; font-size: 13px; color: var(--ink-2); }
+.book-when { margin: 0 0 12px; font-size: 12.5px; color: var(--ink-3); }
+.book-credit { margin: -4px 0 12px; font-size: 11.5px; color: var(--ink-3); }
+.book-blurb p { margin: 0 0 9px; font-family: var(--display); font-size: 15.5px; line-height: 1.95; }
+.book-blurb p:last-child { margin-bottom: 0; }

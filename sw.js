@@ -1,10 +1,11 @@
-var CACHE = 'malath-alrooh-v11';
+var CACHE = 'malath-alrooh-v15';
 var SHELL = [
   './',
   'index.html',
   'style.css',
   'config.js',
   'texts.js',
+  'books.js',
   'app.js',
   'manifest.json',
   'icons/icon-192.png',

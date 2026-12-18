@@ -1,4 +1,4 @@
-var CACHE = 'malath-alrooh-v16';
+var CACHE = 'malath-alrooh-v17';
 var SHELL = [
   './',
   'index.html',
